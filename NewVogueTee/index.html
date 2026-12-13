@@ -29,19 +29,18 @@
   .btn { display: block; width: 100%; padding: 11px; border-radius: 25px; border: none; cursor: pointer; margin-top: 8px; font-weight: bold; }
   .add-btn { background: var(--main); color: #fff; }
   .cart-box { position: fixed; bottom: 15px; right: 15px; background: #fff; padding: 15px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); width: 290px; max-width: calc(100vw - 30px); }
-  .cart-item { display: flex; justify-content: space-between; font-size: 14px; margin: 5px 0; }
+  .cart-item { display: flex; justify-content: space-between; font-size: 14px; margin: 5px 0; gap: 10px; }
   .checkout { background: var(--accent); color: #fff; }
   .info { background: #fff; padding: 20px; border-radius: 15px; margin-top: 25px; }
   .info p { margin: 8px 0; line-height: 1.5; }
 </style>
-    <style>
-  /* Make header scroll away, no block products */
+<style>
   header, .header, .top-bar, .navbar {
     position: relative !important;
     top: auto !important;
     position: static !important;
   }
-  /* Make cart small floating button, no block products */
+  /* FIXED: Cart is small circle when closed, full panel when open */
   #cart, .cart, .cart-box, .cart-panel, .cart-container {
     width: 60px !important;
     height: 60px !important;
@@ -54,8 +53,10 @@
     top: auto !important;
     left: auto !important;
     z-index: 9999 !important;
+    cursor: pointer;
   }
-  #cart.open, .cart.open, .cart-panel.open {
+  /* FIXED: Added .cart-box.open here - this was missing before, so cart never opened */
+  #cart.open, .cart.open, .cart-box.open, .cart-panel.open {
     width: 90vw !important;
     max-width: 380px !important;
     height: auto !important;
@@ -68,6 +69,8 @@
 <script>
   document.addEventListener('click', function(e){
     var c = e.target.closest('#cart, .cart, .cart-box, .cart-panel');
+    // Don't toggle when clicking Checkout / Clear buttons
+    if(e.target.closest('button')) return;
     if(c){ c.classList.toggle('open'); }
   });
 </script>
@@ -93,9 +96,9 @@
     <p><b>Delivery:</b> Delivery in Lagos / Nationwide / Pickup available</p>
   </div>
 </div>
-<div class="cart-box">
+<div class="cart-box" id="cartBox">
   <h3>🛒 Cart (<span id="cartCount">0</span>)</h3>
-  <div id="cartItems">Cart is empty</div>
+  <div id="cartItems">Cart is empty - Tap cart to open / close</div>
   <p><b>Total: ₦<span id="cartTotal">0</span></b></p>
   <button class="btn checkout" onclick="checkout()">Checkout on WhatsApp</button>
   <button class="btn" onclick="clearCart()" style="background:#eee;">Clear Cart</button>
@@ -158,15 +161,15 @@
     { img: "images/mega growth relaxer.jpg", name: "Mega Growth", desc: "Hair Care", price: 12000, priceText: "₦12,000" },
   ];
   let listHtml = "";
-  products.forEach(p => {
+  products.forEach((p, i) => {
     listHtml += `<div class="card" data-name="${p.name}">
-      <img src="${p.img}">
+      <img src="${p.img}" alt="${p.name}">
       <div class="card-body">
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
         <div class="price">${p.priceText}</div>
         <span class="badge in-stock">● In Stock</span>
-        <button class="btn add-btn" onclick="addToCart('${p.name.replace(/'/g, "")}', ${p.price})">Add to Cart</button>
+        <button class="btn add-btn" onclick="addToCart(${i}, this)">Add to Cart</button>
       </div>
     </div>`;
   });
@@ -178,11 +181,19 @@
       card.style.display = card.getAttribute('data-name').toLowerCase().includes(q) ? 'block' : 'none';
     });
   }
-  function addToCart(name, price) { cart.push({name, price}); updateCart(); }
+  // FIXED: Uses index, not name string - so names with & or ' no go break am again
+  function addToCart(index, btn) {
+    const p = products[index];
+    cart.push({name: p.name, price: p.price});
+    updateCart();
+    // FIXED: Auto-open cart so you see am immediately
+    document.getElementById('cartBox').classList.add('open');
+    if(btn){ const old = btn.innerText; btn.innerText = "Added ✓"; setTimeout(()=>{ btn.innerText = old; }, 1000); }
+  }
   function updateCart() {
     let total = 0, html = "";
     cart.forEach(i => { total += i.price; html += `<div class="cart-item"><span>${i.name}</span><b>₦${i.price.toLocaleString()}</b></div>`; });
-    document.getElementById('cartItems').innerHTML = cart.length ? html : "Cart is empty";
+    document.getElementById('cartItems').innerHTML = cart.length ? html : "Cart is empty - Tap cart to open / close";
     document.getElementById('cartCount').innerText = cart.length;
     document.getElementById('cartTotal').innerText = total.toLocaleString();
   }
