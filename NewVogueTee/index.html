@@ -8,37 +8,38 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f5f5f5;color:#222}
 .top{background:#C48A8A;color:#fff;text-align:center;padding:8px;font-size:13px}
-header{background:#fff;padding:12px 15px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.head{max-width:1100px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.logo{font-weight:900;font-size:22px;color:#C48A8A;white-space:nowrap}.logo span{color:#D4AF37}
-.search{flex:1;display:flex;min-width:200px}.search input{flex:1;padding:12px;border:2px solid #C48A8A;border-radius:8px 0 0 8px;outline:none}.search button{padding:12px 16px;background:#C48A8A;color:#fff;border:none;border-radius:0 8px 8px 0;font-weight:bold;cursor:pointer}
-.cartbtn{background:#1a1a1a;color:#fff;border:none;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
-.wrap{max-width:1100px;margin:15px auto;padding:0 15px}
-.banner{background:linear-gradient(90deg,#C48A8A,#D4AF37);color:#fff;padding:22px;border-radius:12px}
-.banner h2{font-size:24px}.banner p{margin:8px 0}.banner b{background:#fff;color:#C48A8A;padding:5px 10px;border-radius:20px;font-size:13px}
-.cats{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}.cats button{padding:10px 14px;border:none;background:#fff;border-radius:20px;cursor:pointer;font-weight:bold}.cats button.active{background:#C48A8A;color:#fff}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:15px}
+.top a{color:#fff;font-weight:bold;text-decoration:none}
+header{background:#fff;padding:12px 15px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.head{max-width:1100px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;color:#C48A8A;white-space:nowrap}.logo span{color:#D4AF37}
+.search{flex:1;display:flex;min-width:170px}.search input{flex:1;padding:12px;border:2px solid #C48A8A;border-radius:8px 0 0 8px;outline:none}.search button{padding:12px 14px;background:#C48A8A;color:#fff;border:none;border-radius:0 8px 8px 0;font-weight:bold;cursor:pointer}
+.cartbtn{background:#1a1a1a;color:#fff;border:none;padding:11px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.wrap{max-width:1100px;margin:15px auto;padding:0 10px}
+.cats{margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}.cats button{padding:10px 14px;border:none;background:#fff;border-radius:20px;cursor:pointer;font-weight:bold}.cats button.active{background:#C48A8A;color:#fff}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
 .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.07)}
-.card img{width:100%;height:180px;object-fit:cover;background:#f0dede}
-.card-body{padding:12px}.card-body h4{font-size:14px;min-height:34px}.card-body p{font-size:13px;color:#666}.price{font-weight:900;margin:6px 0;color:#C48A8A}
+.card img{width:100%;height:180px;object-fit:contain;background:#fff;padding:5px}
+.card-body{padding:10px}.card-body h4{font-size:13px;min-height:32px;line-height:1.3}.card-body p{font-size:12px;color:#666}.price{font-weight:900;margin:5px 0;color:#C48A8A;font-size:15px}
 .badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:bold;background:#e6ffe9;color:#0a7a2a}
 .add{width:100%;margin-top:8px;padding:10px;border:none;border-radius:20px;background:#C48A8A;color:#fff;font-weight:bold;cursor:pointer}
-.cartbox{position:fixed;bottom:15px;right:15px;background:#fff;padding:15px;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,.2);width:300px;max-width:calc(100vw - 30px);z-index:30}
+.cartbox{display:none;position:fixed;top:70px;right:12px;background:#fff;padding:15px;border-radius:15px;box-shadow:0 4px 25px rgba(0,0,0,.25);width:310px;max-width:calc(100vw - 24px);z-index:100}
+.cartbox.open{display:block}
 .check{width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:25px;font-weight:bold;margin-top:10px;cursor:pointer}
+.close-cart{background:#eee;border:none;padding:8px 12px;border-radius:20px;cursor:pointer;float:right}
 </style>
 </head>
 <body>
-<div class="top">📞 WhatsApp: +234 800 000 0000 | 📍 Lagos, Nigeria | FREE delivery for Lagos orders above ₦20,000</div>
-<header><div class="head"><div class="logo">NEW VOGUE <span>TEE ✨</span></div><div class="search"><input id="search" placeholder="Search Kinky Twist, Honey Trap, Braid..." oninput="render()"><button onclick="render()">SEARCH</button></div><button class="cartbtn">🛒 Cart (<span id="cartCount">0</span>)</button></div></header>
+<div class="top">📞 WhatsApp: <a href="https://wa.me/2348025145898">+234 802 514 5898</a> | 📍 44, Isawo Road, Agric Owutu, Ikorodu, Lagos</div>
+<header><div class="head"><div class="logo">NEW VOGUE <span>TEE ✨</span></div><div class="search"><input id="search" placeholder="Search Kinky Twist, Honey T..." oninput="render()"><button onclick="render()">SEARCH</button></div><button class="cartbtn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div></header>
 <div class="wrap">
-<div class="banner"><b>🔥 FLASH SALE - TODAY ONLY</b><h2>Up to 30% Off Hair & Braids</h2><p>Your 53 real products — nothing comot!</p></div>
 <div class="cats"><button class="active" onclick="setCat('all',this)">All (53)</button><button onclick="setCat('Braiding',this)">Braiding Hair</button><button onclick="setCat('Weave',this)">Weave-On</button><button onclick="setCat('Attachment',this)">Attachment</button><button onclick="setCat('Hair Care',this)">Hair Care</button><button onclick="setCat('Accessories',this)">Accessories</button></div>
 <div class="products" id="list"></div>
-<div style="background:#fff;padding:15px;border-radius:12px;margin-top:15px"><h3>About New Vogue Tee</h3><p style="margin-top:8px;line-height:1.6;font-size:14px">Trendy hair accessories for every Vogue girl. Order on WhatsApp, pay on delivery for Lagos. Nationwide delivery available.<br><b>Hours:</b> Mon-Sat 9am - 7pm | <b>Location:</b> Lagos, Nigeria</p></div>
+<div style="background:#fff;padding:15px;border-radius:12px;margin-top:15px"><h3>About New Vogue Tee</h3><p style="margin-top:8px;line-height:1.6;font-size:14px"><b>Phone / WhatsApp:</b> +234 802 514 5898<br><b>Address:</b> 44, Isawo Road, Agric Owutu, Ikorodu, Lagos, Nigeria<br><b>Hours:</b> Mon-Sat 9am - 7pm<br><b>Delivery:</b> Delivery in Ikorodu / Lagos / Nationwide / Pickup available<br><a href="https://maps.google.com/?q=44+Isawo+Road+Agric+Owutu+Ikorodu+Lagos" target="_blank">📍 View Location on Google Maps</a></p></div>
 </div>
-<div class="cartbox"><h3>🛒 Your Cart</h3><div id="cartItems" style="font-size:14px;margin:8px 0">Cart is empty</div><b>Total: ₦<span id="cartTotal">0</span></b><button class="check" onclick="checkout()">Checkout on WhatsApp 💬</button><button onclick="clearCart()" style="width:100%;margin-top:8px;padding:8px;border:none;background:#eee;border-radius:20px;cursor:pointer">Clear Cart</button></div>
+<div class="cartbox" id="cartBox"><button class="close-cart" onclick="toggleCart()">✕ Close</button><h3 style="margin-top:5px">🛒 Your Cart</h3><div id="cartItems" style="font-size:14px;margin:10px 0">Cart is empty</div><b>Total: ₦<span id="cartTotal">0</span></b><button class="check" onclick="checkout()">Checkout on WhatsApp 💬</button><button onclick="clearCart()" style="width:100%;margin-top:8px;padding:8px;border:none;background:#eee;border-radius:20px;cursor:pointer">Clear Cart</button></div>
 <script>
-const PHONE="2348000000000";
+const PHONE="2348025145898";
 let curCat="all"; let cart=[];
 const products=[
 {img:"images/kinky twist bulk.jpg",name:"Kinky Twist Bulk",desc:"Hair Attachment",price:4000,priceText:"₦4,000"},
@@ -81,7 +82,7 @@ const products=[
 {img:"images/ceres extra.jpg",name:"Ceres Extra",desc:"Braiding Hair",price:4500,priceText:"₦4,500"},
 {img:"images/natural kinky braid.jpg",name:"Natural Kinky Braid",desc:"Braiding Hair",price:5000,priceText:"₦5,000"},
 {img:"images/lagos braid.jpg",name:"Lagos Braid",desc:"Braiding Hair",price:1800,priceText:"₦1,800"},
-{img:"images/agege braid.jpg",name:"Agree Braid",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
+{img:"images/agege braid.jpg",name:"Agege Braid",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
 {img:"images/rich braid.jpg",name:"Rich Braid",desc:"Braiding Hair",price:3500,priceText:"₦3,500"},
 {img:"images/tressa tasty braids.jpg",name:"Tressa Tasty Braid",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
 {img:"images/aviv boss braids.jpg",name:"Aviv Boss Braid",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
@@ -97,6 +98,7 @@ const products=[
 ];
 function setCat(c,btn){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render();}
 function render(){let q=document.getElementById('search').value.toLowerCase();let html="";products.forEach((p,i)=>{if(curCat!=="all" && !p.desc.toLowerCase().includes(curCat.toLowerCase())) return;if(q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) return;html+=`<div class="card"><img src="${p.img}"><div class="card-body"><h4>${p.name}</h4><p>${p.desc}</p><div class="price">${p.priceText}</div><span class="badge">● In Stock</span><button class="add" onclick="add(${i})">Add to Cart</button></div></div>`});document.getElementById('list').innerHTML=html||"No product found";}
+function toggleCart(){document.getElementById('cartBox').classList.toggle('open');}
 function add(i){cart.push(products[i]);update();}
 function update(){let total=0,html="";cart.forEach(c=>{total+=c.price;html+=`<div style="display:flex;justify-content:space-between;margin:4px 0"><span>${c.name}</span><b>₦${c.price.toLocaleString()}</b></div>`});document.getElementById('cartItems').innerHTML=cart.length?html:"Cart is empty";document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartTotal').innerText=total.toLocaleString();}
 function clearCart(){cart=[];update();}
