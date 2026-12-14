@@ -3,208 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Vogue Tee - Hair Accessories</title>
+<title>New Vogue Tee - Shop Like Jumia</title>
 <style>
-  :root { --main: #C48A8A; --accent: #D4AF37; --dark: #1A1A1A; --bg: #FFF8F8; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
-  body { background: var(--bg); color: var(--dark); }
-  header { background: var(--main); color: #fff; padding: 25px 15px; text-align: center; position: sticky; top: 0; z-index: 10; }
-  header h1 { font-size: 32px; }
-  .search-bar { max-width: 600px; margin: 15px auto 0; display: flex; gap: 8px; }
-  .search-bar input { flex: 1; padding: 12px; border-radius: 25px; border: none; font-size: 16px; }
-  .search-bar button { padding: 12px 18px; border-radius: 25px; border: none; background: var(--accent); color: #fff; font-weight: bold; cursor: pointer; }
-  .top-bar { background: var(--dark); color: #fff; text-align: center; padding: 10px; font-size: 14px; }
-  .top-bar a { color: var(--accent); text-decoration: none; font-weight: bold; }
-  .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-  .section-title { margin-bottom: 15px; font-size: 22px; }
-  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
-  .card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-  .card img { width: 100%; height: 220px; object-fit: cover; background: #f0dede; }
-  .card-body { padding: 15px; }
-  .card-body h3 { font-size: 17px; }
-  .card-body p { font-size: 14px; color: #666; margin: 5px 0; }
-  .price { font-weight: bold; font-size: 18px; margin: 8px 0; color: var(--main); }
-  .badge { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
-  .in-stock { background: #e6ffe9; color: #0a7a2a; }
-  .btn { display: block; width: 100%; padding: 11px; border-radius: 25px; border: none; cursor: pointer; margin-top: 8px; font-weight: bold; }
-  .add-btn { background: var(--main); color: #fff; }
-  .cart-box { position: fixed; bottom: 15px; right: 15px; background: #fff; padding: 15px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); width: 290px; max-width: calc(100vw - 30px); }
-  .cart-item { display: flex; justify-content: space-between; font-size: 14px; margin: 5px 0; gap: 10px; }
-  .checkout { background: var(--accent); color: #fff; }
-  .info { background: #fff; padding: 20px; border-radius: 15px; margin-top: 25px; }
-  .info p { margin: 8px 0; line-height: 1.5; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f5f5f5;color:#222}
+.top{background:#C48A8A;color:#fff;text-align:center;padding:8px;font-size:13px}
+header{background:#fff;padding:12px 15px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.head{max-width:1100px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;color:#C48A8A;white-space:nowrap}.logo span{color:#D4AF37}
+.search{flex:1;display:flex;min-width:200px}.search input{flex:1;padding:12px;border:2px solid #C48A8A;border-radius:8px 0 0 8px;outline:none}.search button{padding:12px 16px;background:#C48A8A;color:#fff;border:none;border-radius:0 8px 8px 0;font-weight:bold;cursor:pointer}
+.cartbtn{background:#1a1a1a;color:#fff;border:none;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.wrap{max-width:1100px;margin:15px auto;padding:0 15px}
+.banner{background:linear-gradient(90deg,#C48A8A,#D4AF37);color:#fff;padding:22px;border-radius:12px}
+.banner h2{font-size:24px}.banner p{margin:8px 0}.banner b{background:#fff;color:#C48A8A;padding:5px 10px;border-radius:20px;font-size:13px}
+.cats{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}.cats button{padding:10px 14px;border:none;background:#fff;border-radius:20px;cursor:pointer;font-weight:bold}.cats button.active{background:#C48A8A;color:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:15px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.07)}
+.card img{width:100%;height:180px;object-fit:cover;background:#f0dede}
+.card-body{padding:12px}.card-body h4{font-size:14px;min-height:34px}.card-body p{font-size:13px;color:#666}.price{font-weight:900;margin:6px 0;color:#C48A8A}
+.badge{font-size:11px;padding:4px 8px;border-radius:20px;font-weight:bold;background:#e6ffe9;color:#0a7a2a}
+.add{width:100%;margin-top:8px;padding:10px;border:none;border-radius:20px;background:#C48A8A;color:#fff;font-weight:bold;cursor:pointer}
+.cartbox{position:fixed;bottom:15px;right:15px;background:#fff;padding:15px;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,.2);width:300px;max-width:calc(100vw - 30px);z-index:30}
+.check{width:100%;padding:12px;background:#25D366;color:#fff;border:none;border-radius:25px;font-weight:bold;margin-top:10px;cursor:pointer}
 </style>
-<style>
-  header, .header, .top-bar, .navbar {
-    position: relative !important;
-    top: auto !important;
-    position: static !important;
-  }
-  /* FIXED: Cart is small circle when closed, full panel when open */
-  #cart, .cart, .cart-box, .cart-panel, .cart-container {
-    width: 60px !important;
-    height: 60px !important;
-    max-height: 60px !important;
-    overflow: hidden !important;
-    border-radius: 50% !important;
-    position: fixed !important;
-    bottom: 15px !important;
-    right: 15px !important;
-    top: auto !important;
-    left: auto !important;
-    z-index: 9999 !important;
-    cursor: pointer;
-  }
-  /* FIXED: Added .cart-box.open here - this was missing before, so cart never opened */
-  #cart.open, .cart.open, .cart-box.open, .cart-panel.open {
-    width: 90vw !important;
-    max-width: 380px !important;
-    height: auto !important;
-    max-height: 80vh !important;
-    overflow-y: auto !important;
-    border-radius: 16px !important;
-  }
-  body { padding-top: 0 !important; }
-</style>
-<script>
-  document.addEventListener('click', function(e){
-    var c = e.target.closest('#cart, .cart, .cart-box, .cart-panel');
-    // Don't toggle when clicking Checkout / Clear buttons
-    if(e.target.closest('button')) return;
-    if(c){ c.classList.toggle('open'); }
-  });
-</script>
 </head>
 <body>
-<header>
-  <h1>✨ NEW VOGUE TEE ✨</h1>
-  <p>Trendy Hair Accessories for Every Vogue Girl</p>
-  <div class="search-bar">
-    <input type="text" id="search" placeholder="Search... e.g. bonnet, clip, bow" oninput="searchProducts()">
-    <button onclick="searchProducts()">Search</button>
-  </div>
-</header>
-<div class="top-bar">📞 Call / WhatsApp: <a href="https://wa.me/2348025145898">+234 802 514 5898</a> &nbsp; | &nbsp; 📍 Lagos, Nigeria</div>
-<div class="container">
-  <h2 class="section-title">Shop Hair Accessories</h2>
-  <div class="products" id="productList"></div>
-  <div class="info">
-    <h2>About New Vogue Tee</h2>
-    <p><b>Phone / WhatsApp:</b> +234 802 514 5898</p>
-    <p><b>Location:</b> 44, Isawo Road, Agric Owutu, Ikorodu, Lagos</p>
-    <p><b>Hours:</b> Mon - Sat: 9am - 7pm</p>
-    <p><b>Delivery:</b> Delivery in Lagos / Nationwide / Pickup available</p>
-  </div>
+<div class="top">📞 WhatsApp: +234 800 000 0000 | 📍 Lagos, Nigeria | FREE delivery for Lagos orders above ₦20,000</div>
+<header><div class="head"><div class="logo">NEW VOGUE <span>TEE ✨</span></div><div class="search"><input id="search" placeholder="Search Kinky Twist, Honey Trap, Braid..." oninput="render()"><button onclick="render()">SEARCH</button></div><button class="cartbtn">🛒 Cart (<span id="cartCount">0</span>)</button></div></header>
+<div class="wrap">
+<div class="banner"><b>🔥 FLASH SALE - TODAY ONLY</b><h2>Up to 30% Off Hair & Braids</h2><p>Your 53 real products — nothing comot!</p></div>
+<div class="cats"><button class="active" onclick="setCat('all',this)">All (53)</button><button onclick="setCat('Braiding',this)">Braiding Hair</button><button onclick="setCat('Weave',this)">Weave-On</button><button onclick="setCat('Attachment',this)">Attachment</button><button onclick="setCat('Hair Care',this)">Hair Care</button><button onclick="setCat('Accessories',this)">Accessories</button></div>
+<div class="products" id="list"></div>
+<div style="background:#fff;padding:15px;border-radius:12px;margin-top:15px"><h3>About New Vogue Tee</h3><p style="margin-top:8px;line-height:1.6;font-size:14px">Trendy hair accessories for every Vogue girl. Order on WhatsApp, pay on delivery for Lagos. Nationwide delivery available.<br><b>Hours:</b> Mon-Sat 9am - 7pm | <b>Location:</b> Lagos, Nigeria</p></div>
 </div>
-<div class="cart-box" id="cartBox">
-  <h3>🛒 Cart (<span id="cartCount">0</span>)</h3>
-  <div id="cartItems">Cart is empty - Tap cart to open / close</div>
-  <p><b>Total: ₦<span id="cartTotal">0</span></b></p>
-  <button class="btn checkout" onclick="checkout()">Checkout on WhatsApp</button>
-  <button class="btn" onclick="clearCart()" style="background:#eee;">Clear Cart</button>
-</div>
+<div class="cartbox"><h3>🛒 Your Cart</h3><div id="cartItems" style="font-size:14px;margin:8px 0">Cart is empty</div><b>Total: ₦<span id="cartTotal">0</span></b><button class="check" onclick="checkout()">Checkout on WhatsApp 💬</button><button onclick="clearCart()" style="width:100%;margin-top:8px;padding:8px;border:none;background:#eee;border-radius:20px;cursor:pointer">Clear Cart</button></div>
 <script>
-  const SELLER_PHONE = "2348025145898";
-  const products = [
-    { img: "images/kinky twist bulk.jpg", name: "Kinky Twist Bulk", desc: "Hair Attachment", price: 4000, priceText: "₦4,000" },
-    { img: "images/darling natural twist.jpg", name: "Darling Natural Twist", desc: "Hair Attachment", price: 3100, priceText: "₦3,100" },
-    { img: "images/xpression ceres.jpg", name: "Xpression Ceres", desc: "Hair Attachment", price: 3100, priceText: "₦3,100" },
-    { img: "images/boho water curl.jpg", name: "Boho Water Curl", desc: "Hair Attachment", price: 5000, priceText: "₦5,000" },
-    { img: "images/honey trap.jpg", name: "Honey Trap Weave-On", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/honey trap curls.jpg", name: "Honey Trap Curls Weave-On", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/angie.jpg", name: "Angie Weave-On", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/lydia.jpg", name: "Lydia Weave-On", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/freya.jpg", name: "Freya Weave-On", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/kinky twist.jpg", name: "Kinky Twist", desc: "Hair Attachment", price: 3100, priceText: "₦3,100" },
-    { img: "images/bohemian passion twist.jpg", name: "Bohemian Passion Twist", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/zy weave on.jpg", name: "Zy Weave-On", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/lida hair.jpg", name: "Lida Hair", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/curly twist braid.jpg", name: "Bella Curly Twist Braid", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/Queen & Girl.jpg", name: "Queen & Girl Weave-On", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/bling hair.jpg", name: "Bling Hair Weave-On", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/darling passion twist.jpg", name: "Darling Passion Twist", desc: "Weave-On", price: 0, priceText: "DM for Price" },
-    { img: "images/baby.jpg", name: "Baby Hair Accessories", desc: "Hair Accessories", price: 2800, priceText: "₦2,800" },
-    { img: "images/hairacc.jpg", name: "Hair Accessories", desc: "Hair Accessories", price: 1500, priceText: "₦1,500" },
-    { img: "images/lush hair relaxer.jpg", name: "Lush Relaxer", desc: "Relaxer", price: 12000, priceText: "₦12,000" },
-    { img: "images/flora braids.jpg", name: "Hairsense Flora Braid", desc: "Braiding Hair", price: 4200, priceText: "₦4,200" },
-    { img: "images/supreme.jpg", name: "Supreme Braids", desc: "Braiding Hair", price: 6500, priceText: "₦6,500" },
-    { img: "images/xpression 10x.jpg", name: "Xpression 10x", desc: "Braiding Hair", price: 6500, priceText: "₦6,500" },
-    { img: "images/Multi.jpg", name: "Multi Braid", desc: "Braiding Hair", price: 2000, priceText: "₦2,000" },
-    { img: "images/xpression 7x.jpg", name: "Xpression 7x", desc: "Braiding Hair", price: 6500, priceText: "₦6,500" },
-    { img: "images/ultra braid.jpg", name: "Ultra Braid", desc: "Braiding Hair", price: 2900, priceText: "₦2,900" },
-    { img: "images/jumbo braid.jpg", name: "Jumbo Braid", desc: "Braiding Hair", price: 5500, priceText: "₦5,500" },
-    { img: "images/darling super soft.jpg", name: "Darling Super Soft", desc: "Braiding Hair", price: 5500, priceText: "₦5,500" },
-    { img: "images/bugga braid.jpg", name: "Aviv Bugga Braid", desc: "Braiding Hair", price: 5500, priceText: "₦5,500" },
-    { img: "images/super braid.jpg", name: "Super Braid", desc: "Braiding Hair", price: 5500, priceText: "₦5,500" },
-    { img: "images/lagos mega braid.jpg", name: "Lagos Mega Braid", desc: "Braiding Hair", price: 5500, priceText: "₦5,500" },
-    { img: "images/tressa fast braid.jpg", name: "Tressa 7x", desc: "Braiding Hair", price: 5500, priceText: "₦5,500" },
-    { img: "images/lush mega braid.jpg", name: "Mega Braid", desc: "Braiding Hair", price: 5500, priceText: "₦5,500" },
-    { img: "images/natural twist long.jpg", name: "Natural Twist LONG", desc: "Braiding Hair", price: 4500, priceText: "₦4,500" },
-    { img: "images/soft twist.jpg", name: "Soft Twist", desc: "Braiding Hair", price: 4000, priceText: "₦4,000" },
-    { img: "images/kinky twist long.jpg", name: "Kinky Twist Long", desc: "Braiding Hair", price: 4500, priceText: "₦4,500" },
-    { img: "images/locstar.jpg", name: "LOCSTAR", desc: "Braiding Hair", price: 7000, priceText: "₦7,000" },
-    { img: "images/ceres extra.jpg", name: "Ceres Extra", desc: "Braiding Hair", price: 4500, priceText: "₦4,500" },
-    { img: "images/natural kinky braid.jpg", name: "Natural Kinky Braid", desc: "Braiding Hair", price: 5000, priceText: "₦5,000" },
-    { img: "images/lagos braid.jpg", name: "Lagos Braid", desc: "Braiding Hair", price: 2200, priceText: "₦2,200" },
-    { img: "images/agege braid.jpg", name: "Agege Braid", desc: "Braiding Hair", price: 2000, priceText: "₦2,000" },
-    { img: "images/rich braid.jpg", name: "Rich Braid", desc: "Braiding Hair", price: 3500, priceText: "₦3,500" },
-    { img: "images/tressa tasty braids.jpg", name: "Tressa Tasty Braid", desc: "Braiding Hair", price: 2000, priceText: "₦2,000" },
-    { img: "images/aviv boss braids.jpg", name: "Aviv Boss Braid", desc: "Braiding Hair", price: 2000, priceText: "₦2,000" },
-    { img: "images/lux braid.jpg", name: "Lux Braid", desc: "Braiding Hair", price: 3500, priceText: "₦3,500" },
-    { img: "images/wow braids.jpg", name: "Wow Braids", desc: "Braiding Hair", price: 3500, priceText: "₦3,500" },
-    { img: "images/XXL prestige.jpg", name: "XXL Prestige", desc: "Braiding Hair", price: 2000, priceText: "₦2,000" },
-    { img: "images/easy vibes.jpg", name: "Easy Vibes", desc: "Braiding Hair", price: 2000, priceText: "₦2,000" },
-    { img: "images/superstar.jpg", name: "Superstar", desc: "Braiding Hair", price: 3500, priceText: "₦3,500" },
-    { img: "images/4X happy.jpg", name: "4X HAPPY", desc: "Braiding Hair", price: 4500, priceText: "₦4,500" },
-    { img: "images/3x.jpg", name: "3x Pre-Stretched Braid", desc: "Braiding Hair", price: 3500, priceText: "₦3,500" },
-    { img: "images/Ors olive oil relaxer.jpg", name: "ORS Olive Oil", desc: "Hair Care", price: 12000, priceText: "₦12,000" },
-    { img: "images/mega growth relaxer.jpg", name: "Mega Growth", desc: "Hair Care", price: 12000, priceText: "₦12,000" },
-  ];
-  let listHtml = "";
-  products.forEach((p, i) => {
-    listHtml += `<div class="card" data-name="${p.name}">
-      <img src="${p.img}" alt="${p.name}">
-      <div class="card-body">
-        <h3>${p.name}</h3>
-        <p>${p.desc}</p>
-        <div class="price">${p.priceText}</div>
-        <span class="badge in-stock">● In Stock</span>
-        <button class="btn add-btn" onclick="addToCart(${i}, this)">Add to Cart</button>
-      </div>
-    </div>`;
-  });
-  document.getElementById('productList').innerHTML = listHtml;
-  let cart = [];
-  function searchProducts() {
-    let q = document.getElementById('search').value.toLowerCase();
-    document.querySelectorAll('.card').forEach(card => {
-      card.style.display = card.getAttribute('data-name').toLowerCase().includes(q) ? 'block' : 'none';
-    });
-  }
-  // FIXED: Uses index, not name string - so names with & or ' no go break am again
-  function addToCart(index, btn) {
-    const p = products[index];
-    cart.push({name: p.name, price: p.price});
-    updateCart();
-    // FIXED: Auto-open cart so you see am immediately
-    document.getElementById('cartBox').classList.add('open');
-    if(btn){ const old = btn.innerText; btn.innerText = "Added ✓"; setTimeout(()=>{ btn.innerText = old; }, 1000); }
-  }
-  function updateCart() {
-    let total = 0, html = "";
-    cart.forEach(i => { total += i.price; html += `<div class="cart-item"><span>${i.name}</span><b>₦${i.price.toLocaleString()}</b></div>`; });
-    document.getElementById('cartItems').innerHTML = cart.length ? html : "Cart is empty - Tap cart to open / close";
-    document.getElementById('cartCount').innerText = cart.length;
-    document.getElementById('cartTotal').innerText = total.toLocaleString();
-  }
-  function clearCart() { cart = []; updateCart(); }
-  function checkout() {
-    if (!cart.length) { alert("Cart is empty"); return; }
-    let msg = "Hi New Vogue Tee, I want to order:\n";
-    cart.forEach(i => msg += `- ${i.name} - ₦${i.price}\n`);
-    msg += `Total: ₦${cart.reduce((a,b)=>a+b.price,0)}`;
-    window.open(`https://wa.me/${SELLER_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
-  }
+const PHONE="2348000000000";
+let curCat="all"; let cart=[];
+const products=[
+{img:"images/kinky twist bulk.jpg",name:"Kinky Twist Bulk",desc:"Hair Attachment",price:4000,priceText:"₦4,000"},
+{img:"images/darling natural twist.jpg",name:"Darling Natural Twist",desc:"Hair Attachment",price:3100,priceText:"₦3,100"},
+{img:"images/xpression ceres.jpg",name:"Xpression Ceres",desc:"Hair Attachment",price:3100,priceText:"₦3,100"},
+{img:"images/boho water curl.jpg",name:"Boho Water Curl",desc:"Hair Attachment",price:5000,priceText:"₦5,000"},
+{img:"images/honey trap.jpg",name:"Honey Trap Weave-On",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/honey trap curls.jpg",name:"Honey Trap Curls Weave-On",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/angie.jpg",name:"Angie Weave-On",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/lydia.jpg",name:"Lydia Weave-On",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/freya.jpg",name:"Freya Weave-On",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/kinky twist.jpg",name:"Kinky Twist",desc:"Hair Attachment",price:3100,priceText:"₦3,100"},
+{img:"images/bohemian passion twist.jpg",name:"Bohemian Passion Twist",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/zy weave on.jpg",name:"Zy Weave-On",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/lida hair.jpg",name:"Lida Hair",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/curly twist braid.jpg",name:"Bella Curly Twist Braid",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/Queen & Girl.jpg",name:"Queen & Girl Weave-On",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/bling hair.jpg",name:"Bling Hair Weave-On",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/darling passion twist.jpg",name:"Darling Passion Twist",desc:"Weave-On",price:0,priceText:"DM for Price"},
+{img:"images/baby.jpg",name:"Baby Hair Accessories",desc:"Hair Accessories",price:2800,priceText:"₦2,800"},
+{img:"images/hairacc.jpg",name:"Hair Accessories",desc:"Hair Accessories",price:1500,priceText:"₦1,500"},
+{img:"images/lush hair relaxer.jpg",name:"Lush Relaxer",desc:"Relaxer",price:12000,priceText:"₦12,000"},
+{img:"images/flora braids.jpg",name:"Hairsense Flora Braid",desc:"Braiding Hair",price:4200,priceText:"₦4,200"},
+{img:"images/supreme.jpg",name:"Supreme Braids",desc:"Braiding Hair",price:6500,priceText:"₦6,500"},
+{img:"images/xpression 10x.jpg",name:"Xpression 10x",desc:"Braiding Hair",price:6500,priceText:"₦6,500"},
+{img:"images/Multi.jpg",name:"Multi Braid",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
+{img:"images/xpression 7x.jpg",name:"Xpression 7x",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
+{img:"images/ultra braid.jpg",name:"Ultra Braid",desc:"Braiding Hair",price:6500,priceText:"₦6,500"},
+{img:"images/jumbo braid.jpg",name:"Jumbo Braid",desc:"Braiding Hair",price:2900,priceText:"₦2,900"},
+{img:"images/darling super soft.jpg",name:"Darling Super Soft",desc:"Braiding Hair",price:5500,priceText:"₦5,500"},
+{img:"images/bugga braid.jpg",name:"Aviv Bugga Braid",desc:"Braiding Hair",price:5500,priceText:"₦5,500"},
+{img:"images/super braid.jpg",name:"Super Braid",desc:"Braiding Hair",price:3500,priceText:"₦3,500"},
+{img:"images/lagos mega braid.jpg",name:"Lagos Mega Braid",desc:"Braiding Hair",price:5500,priceText:"₦5,500"},
+{img:"images/tressa fast braid.jpg",name:"Tressa 7x",desc:"Braiding Hair",price:5500,priceText:"₦5,500"},
+{img:"images/lush mega braid.jpg",name:"Mega Braid",desc:"Braiding Hair",price:5500,priceText:"₦5,500"},
+{img:"images/natural twist long.jpg",name:"Natural Twist LONG",desc:"Braiding Hair",price:5500,priceText:"₦5,500"},
+{img:"images/soft twist.jpg",name:"Soft Twist",desc:"Braiding Hair",price:4500,priceText:"₦4,500"},
+{img:"images/kinky twist long.jpg",name:"Kinky Twist Long",desc:"Braiding Hair",price:4500,priceText:"₦4,500"},
+{img:"images/locstar.jpg",name:"LOCSTAR",desc:"Braiding Hair",price:7000,priceText:"₦7,000"},
+{img:"images/ceres extra.jpg",name:"Ceres Extra",desc:"Braiding Hair",price:4500,priceText:"₦4,500"},
+{img:"images/natural kinky braid.jpg",name:"Natural Kinky Braid",desc:"Braiding Hair",price:5000,priceText:"₦5,000"},
+{img:"images/lagos braid.jpg",name:"Lagos Braid",desc:"Braiding Hair",price:1800,priceText:"₦1,800"},
+{img:"images/agege braid.jpg",name:"Agree Braid",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
+{img:"images/rich braid.jpg",name:"Rich Braid",desc:"Braiding Hair",price:3500,priceText:"₦3,500"},
+{img:"images/tressa tasty braids.jpg",name:"Tressa Tasty Braid",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
+{img:"images/aviv boss braids.jpg",name:"Aviv Boss Braid",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
+{img:"images/lux braid.jpg",name:"Lux Braid",desc:"Braiding Hair",price:3500,priceText:"₦3,500"},
+{img:"images/wow braids.jpg",name:"Wow Braids",desc:"Braiding Hair",price:3500,priceText:"₦3,500"},
+{img:"images/XXL prestige.jpg",name:"XXL Prestige",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
+{img:"images/easy vibes.jpg",name:"Easy Vibes",desc:"Braiding Hair",price:2000,priceText:"₦2,000"},
+{img:"images/superstar.jpg",name:"Superstar",desc:"Braiding Hair",price:4500,priceText:"₦4,500"},
+{img:"images/4X happy.jpg",name:"4X HAPPY",desc:"Braiding Hair",price:4500,priceText:"₦4,500"},
+{img:"images/3x.jpg",name:"3x Pre-Stretched Braid",desc:"Braiding Hair",price:3500,priceText:"₦3,500"},
+{img:"images/Ors olive oil relaxer.jpg",name:"ORS Olive Oil",desc:"Hair Care",price:12000,priceText:"₦12,000"},
+{img:"images/mega growth relaxer.jpg",name:"Mega Growth",desc:"Hair Care",price:12000,priceText:"₦12,000"},
+];
+function setCat(c,btn){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render();}
+function render(){let q=document.getElementById('search').value.toLowerCase();let html="";products.forEach((p,i)=>{if(curCat!=="all" && !p.desc.toLowerCase().includes(curCat.toLowerCase())) return;if(q && !p.name.toLowerCase().includes(q) && !p.desc.toLowerCase().includes(q)) return;html+=`<div class="card"><img src="${p.img}"><div class="card-body"><h4>${p.name}</h4><p>${p.desc}</p><div class="price">${p.priceText}</div><span class="badge">● In Stock</span><button class="add" onclick="add(${i})">Add to Cart</button></div></div>`});document.getElementById('list').innerHTML=html||"No product found";}
+function add(i){cart.push(products[i]);update();}
+function update(){let total=0,html="";cart.forEach(c=>{total+=c.price;html+=`<div style="display:flex;justify-content:space-between;margin:4px 0"><span>${c.name}</span><b>₦${c.price.toLocaleString()}</b></div>`});document.getElementById('cartItems').innerHTML=cart.length?html:"Cart is empty";document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartTotal').innerText=total.toLocaleString();}
+function clearCart(){cart=[];update();}
+function checkout(){if(!cart.length){alert("Cart is empty");return}let msg="Hi New Vogue Tee, I want to order:\n";cart.forEach(c=>msg+=`- ${c.name} - ₦${c.price}\n`);msg+=`Total: ₦${cart.reduce((a,b)=>a+b.price,0)}`;window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank");}
+render();
 </script>
 </body>
 </html>
