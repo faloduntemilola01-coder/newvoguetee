@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="images/logo.png">
+<meta name="theme-color" content="#000000">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>New Vogue Tee - Shop Like Jumia</title>
@@ -31,7 +33,7 @@ header{background:#fff;padding:12px 15px;position:sticky;top:0;z-index:50;box-sh
 </head>
 <body>
 <div class="top">📞 WhatsApp: <a href="https://wa.me/2348025145898">+234 802 514 5898</a> | 📍 44, Isawo Road, Agric Owutu, Ikorodu, Lagos</div>
-<header><div class="head"><div class="logo">NEW VOGUE <span>TEE ✨</span></div><div class="search"><input id="search" placeholder="Search Kinky Twist, Honey T..." oninput="render()"><button onclick="render()">SEARCH</button></div><button class="cartbtn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div></header>
+<header><div class="head"><div class="logo"><img src="images/logo.png" alt="NewVogueTee" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover;"> </div><div class="search"><input id="search" placeholder="Search Kinky Twist, Honey T..." oninput="render()"><button onclick="render()">SEARCH</button></div><button class="cartbtn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div></header>
 <div class="wrap">
 <div class="cats"><button class="active" onclick="setCat('all',this)">All (53)</button><button onclick="setCat('Braiding',this)">Braiding Hair</button><button onclick="setCat('Weave',this)">Weave-On</button><button onclick="setCat('Attachment',this)">Attachment</button><button onclick="setCat('Hair Care',this)">Hair Care</button><button onclick="setCat('Accessories',this)">Accessories</button></div>
 <div class="products" id="list"></div>
