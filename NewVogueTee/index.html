@@ -9,13 +9,14 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f5f5f5;color:#222}
-.top{background:#C48A8A;color:#fff;text-align:center;padding:8px;font-size:13px}
-.top a{color:#fff;font-weight:bold;text-decoration:none}
-header{background:#fff;padding:12px 15px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.head{max-width:1100px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.logo{font-weight:900;font-size:20px;color:#C48A8A;white-space:nowrap}.logo span{color:#D4AF37}
-.search{flex:1;display:flex;min-width:170px}.search input{flex:1;padding:12px;border:2px solid #C48A8A;border-radius:8px 0 0 8px;outline:none}.search button{padding:12px 14px;background:#C48A8A;color:#fff;border:none;border-radius:0 8px 8px 0;font-weight:bold;cursor:pointer}
-.cartbtn{background:#1a1a1a;color:#fff;border:none;padding:11px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+header{background:#000;padding:20px 15px 15px;position:relative;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.2);text-align:center}
+.hero-logo{width:140px;height:140px;object-fit:contain;border-radius:50%;cursor:grab;touch-action:none;position:relative;user-select:none;-webkit-user-drag:element}
+.hero-logo:active{cursor:grabbing}
+.hero-name{color:#D4AF37;margin:10px 0 2px;font-size:32px;letter-spacing:2px;font-weight:900}
+.hero-motto{color:#fff;margin:0 0 12px;font-size:14px;letter-spacing:1px}
+.head{max-width:1100px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.search{flex:1;display:flex;min-width:170px;max-width:600px}.search input{flex:1;padding:12px;border:2px solid #C48A8A;border-radius:8px 0 0 8px;outline:none}.search button{padding:12px 14px;background:#C48A8A;color:#fff;border:none;border-radius:0 8px 8px 0;font-weight:bold;cursor:pointer}
+.cartbtn{background:#C48A8A;color:#fff;border:none;padding:11px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
 .wrap{max-width:1100px;margin:15px auto;padding:0 10px}
 .cats{margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}.cats button{padding:10px 14px;border:none;background:#fff;border-radius:20px;cursor:pointer;font-weight:bold}.cats button.active{background:#C48A8A;color:#fff}
 .products{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -32,8 +33,15 @@ header{background:#fff;padding:12px 15px;position:sticky;top:0;z-index:50;box-sh
 </style>
 </head>
 <body>
-<div class="top">📞 WhatsApp: <a href="https://wa.me/2348025145898">+234 802 514 5898</a> | 📍 44, Isawo Road, Agric Owutu, Ikorodu, Lagos</div>
-<header><div class="head"><div class="logo"><img src="images/logo.png" alt="NewVogueTee" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover;"> </div><div class="search"><input id="search" placeholder="Search Kinky Twist, Honey T..." oninput="render()"><button onclick="render()">SEARCH</button></div><button class="cartbtn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button></div></header>
+<header id="mainheader" style="touch-action:none; cursor:grab; position: :relative;">
+<img id="mainLogo" src="images/logo.png" alt="NewVogueTee Logo" class="hero-logo" draggable="true">
+<h1 class="hero-name">NewVogueTee</h1>
+<p class="hero-motto">Wear Your Vibe. Own Your Style.</p>
+<div class="head">
+<div class="search"><input id="search" placeholder="Search hair, braid, weave..." oninput="render()"><button onclick="render()">Search</button></div>
+<button class="cartbtn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</div>
+</header>
 <div class="wrap">
 <div class="cats"><button class="active" onclick="setCat('all',this)">All (53)</button><button onclick="setCat('Braiding',this)">Braiding Hair</button><button onclick="setCat('Weave',this)">Weave-On</button><button onclick="setCat('Attachment',this)">Attachment</button><button onclick="setCat('Hair Care',this)">Hair Care</button><button onclick="setCat('Accessories',this)">Accessories</button></div>
 <div class="products" id="list"></div>
@@ -105,7 +113,14 @@ function add(i){cart.push(products[i]);update();}
 function update(){let total=0,html="";cart.forEach(c=>{total+=c.price;html+=`<div style="display:flex;justify-content:space-between;margin:4px 0"><span>${c.name}</span><b>₦${c.price.toLocaleString()}</b></div>`});document.getElementById('cartItems').innerHTML=cart.length?html:"Cart is empty";document.getElementById('cartCount').innerText=cart.length;document.getElementById('cartTotal').innerText=total.toLocaleString();}
 function clearCart(){cart=[];update();}
 function checkout(){if(!cart.length){alert("Cart is empty");return}let msg="Hi New Vogue Tee, I want to order:\n";cart.forEach(c=>msg+=`- ${c.name} - ₦${c.price}\n`);msg+=`Total: ₦${cart.reduce((a,b)=>a+b.price,0)}`;window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,"_blank");}
+const hdr=document.getElementById('mainHeader');let dx=0,dy=0,sx=0,sy=0,drag=false;
+hdr.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX-dx;sy=e.clientY-dy;hdr.setPointerCapture(e.pointerId);});
+hdr.addEventListener('pointermove',e=>{if(!drag)return;dx=Math.max(-100,Math.min(100,e.clientX-sx));dy=Math.max(-60,Math.min(60,e.clientY-sy));hdr.style.transform=`translate(${dx}px,${dy}px)`;});
+hdr.addEventListener('dblclick',()=>{dx=0;dy=0;hdr.style.transform=`translate(0px,0px)`;});
+hdr.addEventListener('pointerup',()=>{drag=false;});
 render();
+setTimeout(render,500);
+window.addEventListener('load',render);
 </script>
 </body>
 </html>
